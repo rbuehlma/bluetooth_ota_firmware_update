@@ -232,7 +232,7 @@ void BLEOtaUpdate::loop() {
 
 // Internal methods
 void BLEOtaUpdate::handleOtaWrite(BLECharacteristic* pCharacteristic) {
-  String bleValue = pCharacteristic->getValue();
+  std::string bleValue = pCharacteristic->getValue();
   const uint8_t* data = (const uint8_t*)bleValue.c_str(); // Pointer to internal buffer
   size_t length = bleValue.length();
 
